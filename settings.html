@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计时器 - 设置</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="background-image"></div>
+        <div class="background-overlay"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">‌虚怀若谷</h1>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="themeToggle" title="切换主题">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar-container">
+                <button type="button" class="sidebar-toggle" id="sidebarToggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="sidebar" id="sidebar">
+                <div class="card glass">
+                    <div class="card-header">
+                        <h2 class="card-title">创建新计时器</h2>
+                    </div>
+                    <div class="card-content">
+                        <form id="timerForm" class="timer-form">
+                        <div class="form-group">
+                            <label for="timerName">名称</label>
+                            <input type="text" id="timerName" class="input" placeholder="输入计时器名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="timerType">类型</label>
+                            <select id="timerType" class="input">
+                                <option value="countdown">倒计时</option>
+                                <option value="stopwatch">正计时</option>
+                                <option value="current-time">当前时间</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="durationGroup">
+                            <label for="timerDuration">时长（秒）</label>
+                            <input type="number" id="timerDuration" class="input" placeholder="输入时长" min="1" value="60">
+                        </div>
+                        <div class="form-group" id="targetTimeGroup" style="display: none;">
+                            <label for="targetTime">截止时间（不选择日期）</label>
+                            <input type="time" id="targetTime" class="input">
+                            <small class="form-hint">设置每日的固定截止时间</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">创建计时器</button>
+                    </form>
+                    </div>
+                </div>
+
+                <div class="card glass">
+                    <div class="card-header">
+                        <h2 class="card-title">背景设置</h2>
+                    </div>
+                    <div class="card-content">
+                    <div class="form-group">
+                        <label for="backgroundUpload">上传背景图片</label>
+                        <input type="file" id="backgroundUpload" class="input" accept="image/*" multiple>
+                        <small class="form-hint">支持多张图片，将自动轮换</small>
+                    </div>
+                    <button class="btn btn-secondary" id="clearBackgrounds">清除背景</button>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div class="timer-list" id="timerList">
+                <!-- 计时器卡片将动态插入这里 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 全屏模式 -->
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <div class="fullscreen-timer" id="fullscreenTimer">
+            <div class="fullscreen-content">
+                <h2 class="fullscreen-name" id="fullscreenName"></h2>
+                <div class="fullscreen-time" id="fullscreenTime"></div>
+                <div class="fullscreen-controls">
+                    <button class="btn btn-large" id="fullscreenPlayPause">开始</button>
+                    <button class="btn btn-large" id="fullscreenReset">重置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
+
